@@ -8,6 +8,9 @@ import progressRoutes from './routes/progress.js'
 import KnowledgeChunk from './models/KnowledgeChunk.js'
 import { embedText } from './utils/embeddings.js'
 
+import dns from 'dns'
+dns.setServers(['8.8.8.8', '1.1.1.1'])
+
 dotenv.config()
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b'
 
