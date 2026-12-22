@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, Sparkles, Bot } from 'lucide-react'
 import { algorithms } from '../data/algorithms'
 import { API_URL } from '../config'
+import MarkdownMessage from './MarkdownMessage'
 
 function TypingDots() {
   return (
@@ -182,7 +183,7 @@ function ChatWidget() {
                       ? 'bg-gradient-to-br from-blue-600 to-blue-500 text-white rounded-2xl rounded-tr-sm'
                       : 'bg-white border border-blue-50 text-slate-700 rounded-2xl rounded-tl-sm shadow-blue-50'
                   }`}>
-                    {msg.content}
+                    {msg.role === 'assistant' ? <MarkdownMessage content={msg.content} /> : msg.content}
                   </div>
                 </motion.div>
               ))}
