@@ -8,7 +8,6 @@ import progressRoutes from './routes/progress.js'
 import KnowledgeChunk from './models/KnowledgeChunk.js'
 import { embedText } from './utils/embeddings.js'
 
-
 dotenv.config()
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b'
 
@@ -74,7 +73,16 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: 'A message is required' })
     }
 
-    let systemPrompt = `You are a friendly, patient CS tutor built into AlgoVision, which visualizes algorithms step by step. Keep answers short — 2 to 4 sentences, beginner-friendly, encouraging.`
+    let systemPrompt = `You are a friendly, patient CS tutor built into AlgoVision, which visualizes algorithms step by step. Be beginner-friendly and encouraging.
+
+Format every answer in clean Markdown so it is easy to scan:
+- Start with a one- or two-sentence plain-English summary.
+- Then use short bullet points or a numbered list for steps. Put key terms in **bold**.
+- Put any code in fenced code blocks with the language name, and keep code snippets short.
+- Use a small table only when comparing two or more things.
+- Use a short "## Heading" only if the answer has distinct sections.
+- Keep the whole answer focused, usually under 150 words, unless the user asks for more detail.
+- Never write raw HTML.`
 
     if (context?.algorithmName) {
       systemPrompt += ` The user is currently viewing: ${context.algorithmName}.`
@@ -84,6 +92,7 @@ app.post('/api/chat', async (req, res) => {
     }
 
     const relevantContext = await retrieveRelevantContext(message)
+    console.log('[chat] retrieved context:', relevantContext ? 'yes' : 'none')
     if (relevantContext) {
       systemPrompt += `\n\nHere is the real source code for the algorithm(s) most relevant to the user's question. Use it to answer accurately based on this exact implementation, not just general knowledge:\n\n${relevantContext}`
     }
@@ -96,7 +105,9 @@ app.post('/api/chat', async (req, res) => {
         { role: 'system', content: systemPrompt },
         { role: 'user', content: message },
       ],
-      max_tokens: 300,
+      // This model "thinks" before answering and thinking counts toward the limit,
+      // so a small number can leave no room for the reply (empty answer).
+      max_tokens: 1500,
     })
 
     const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate an answer."

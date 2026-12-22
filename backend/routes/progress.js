@@ -27,7 +27,7 @@ router.post('/visit', authMiddleware, async (req, res) => {
     await User.findByIdAndUpdate(
       req.user.userId,
       { $addToSet: { visitedAlgorithms: algorithmId } },
-      { new: true }
+      { returnDocument: 'after' }
     )
 
     res.json({ success: true })
