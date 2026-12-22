@@ -67,13 +67,32 @@ function AuthModal({ isOpen, onClose }) {
 
             <form onSubmit={handleSubmit} className="space-y-3">
               {mode === 'signup' && (
-                <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all" />
+                <input
+                  type="text"
+                  placeholder="Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 text-slate-900 dark:text-slate-900 caret-slate-900 placeholder:text-slate-400 dark:placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all"
+                />
               )}
-              <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all" />
-              <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all" />
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 text-slate-900 dark:text-slate-900 caret-slate-900 placeholder:text-slate-400 dark:placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all"
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={6}
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 text-slate-900 dark:text-slate-900 caret-slate-900 placeholder:text-slate-400 dark:placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all"
+              />
 
               {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
 
